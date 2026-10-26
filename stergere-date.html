@@ -1,317 +1,152 @@
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="ro"
+      data-title-ro="Ștergerea datelor – Măsurare arbori"
+      data-title-en="Data deletion – Tree Measure"
+      data-desc-ro="Cum ștergi datele din aplicația Android Măsurare arbori: o înregistrare, toate datele sau prin dezinstalare."
+      data-desc-en="How to delete your data from the Tree Measure Android app: one record, all data or by uninstalling.">
 <head>
-  <meta charset="UTF-8">
-  <title>TreeMeasureAR – Ștergere Date / Data Deletion</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #f9fafb;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --accent: #1a5f2a;
-      --danger: #dc2626;
-      --danger-bg: #fef2f2;
-      --danger-border: #fecaca;
-      --link: #2563eb;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #111827;
-        --card: #1f2937;
-        --text: #f9fafb;
-        --muted: #9ca3af;
-        --border: #374151;
-        --accent: #22c55e;
-        --danger: #f87171;
-        --danger-bg: #450a0a;
-        --danger-border: #7f1d1d;
-        --link: #60a5fa;
-      }
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.75;
-      background: var(--bg);
-      color: var(--text);
-      max-width: 860px;
-      margin: auto;
-      padding: 24px 20px 60px;
-    }
-    header {
-      background: var(--accent);
-      color: #fff;
-      border-radius: 14px;
-      padding: 24px;
-      margin-bottom: 28px;
-    }
-    header h1 { font-size: 1.4rem; font-weight: 700; }
-    header p { font-size: .9rem; opacity: .88; margin-top: 6px; }
-    nav { margin-top: 14px; display: flex; gap: 12px; flex-wrap: wrap; }
-    nav a {
-      color: #fff;
-      background: rgba(255,255,255,.18);
-      border-radius: 8px;
-      padding: 5px 12px;
-      font-size: .85rem;
-      text-decoration: none;
-      border: 1px solid rgba(255,255,255,.3);
-    }
-    nav a:hover { background: rgba(255,255,255,.3); }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 20px;
-    }
-    .danger-card {
-      background: var(--danger-bg);
-      border: 1px solid var(--danger-border);
-      border-radius: 12px;
-      padding: 20px 24px;
-      margin-bottom: 20px;
-    }
-    h2 { font-size: 1.15rem; color: var(--accent); border-bottom: 2px solid var(--border); padding-bottom: 8px; margin-bottom: 16px; }
-    h3 { font-size: .98rem; font-weight: 700; margin: 16px 0 6px; }
-    p { margin-bottom: 10px; }
-    ol, ul { padding-left: 20px; margin-bottom: 12px; }
-    li { margin-bottom: 6px; }
-    a { color: var(--link); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .step {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 10px;
-    }
-    .step-num {
-      background: var(--accent);
-      color: #fff;
-      border-radius: 50%;
-      width: 28px;
-      height: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: .9rem;
-      flex-shrink: 0;
-    }
-    .step-text strong { display: block; margin-bottom: 2px; }
-    .step-text p { margin: 0; font-size: .9rem; color: var(--muted); }
-    .warning {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 8px;
-      padding: 12px 16px;
-      font-size: .9rem;
-      color: #92400e;
-      margin: 12px 0;
-    }
-    @media (prefers-color-scheme: dark) {
-      .warning { background: #1c1407; border-color: #78350f; color: #fbbf24; }
-    }
-    .divider { border: none; border-top: 2px dashed var(--border); margin: 32px 0 24px; }
-    footer { text-align: center; font-size: .85rem; color: var(--muted); margin-top: 40px; }
-    .updated { font-size: .82rem; color: var(--muted); margin-bottom: 14px; }
-    code { background: var(--border); border-radius: 4px; padding: 1px 5px; font-size: .87em; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ștergerea datelor – Măsurare arbori</title>
+<meta name="description" content="Cum ștergi datele din aplicația Android Măsurare arbori: o înregistrare, toate datele sau prin dezinstalare.">
+<meta name="theme-color" content="#0D1F0E">
+<link rel="canonical" href="https://florinnicola000.github.io/masurarearboriAR/stergere-date.html">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
 </head>
 <body>
 
-<header>
-  <h1>🗑 TreeMeasureAR — Ștergere Date / Data Deletion</h1>
-  <p>Cum să ștergi datele tale din aplicație</p>
-  <nav>
-    <a href="index.html">← Acasă</a>
-    <a href="privacy.html">📄 Politică</a>
-  </nav>
+<!-- Probabil adresa de „ștergere a datelor” din Play Console: calea rămâne aceeași. -->
+
+<a class="skip-link" href="#continut"><span data-lang="ro">Sari la conținut</span><span data-lang="en">Skip to content</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <img src="assets/icon.svg" alt="" width="34" height="34">
+      <span><span data-lang="ro">Măsurare arbori</span><span data-lang="en">Tree Measure</span>
+        <small><span data-lang="ro">Inventar forestier AR</span><span data-lang="en">AR forest inventory</span></small></span>
+    </a>
+    <nav class="nav" aria-label="Pagini">
+      <a href="./"><span data-lang="ro">Confidențialitate</span><span data-lang="en">Privacy</span></a>
+      <a href="despre.html"><span data-lang="ro">Despre aplicație</span><span data-lang="en">About the app</span></a>
+      <a href="stergere-date.html" aria-current="page"><span data-lang="ro">Ștergerea datelor</span><span data-lang="en">Data deletion</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Limba / Language">
+      <button type="button" data-set-lang="ro" aria-pressed="true">RO</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
 </header>
 
-<!-- ══ ROMÂNĂ ══ -->
-<div class="card">
-  <p class="updated">🇷🇴 Română · August 2026</p>
+<main id="continut">
 
-  <h2>Cum îți ștergi datele din TreeMeasureAR</h2>
+  <!-- ═══════════════ ROMÂNĂ ═══════════════ -->
+  <div data-lang="ro">
+    <section class="page-head wrap narrow">
+      <span class="eyebrow">🗑️ Ștergerea datelor</span>
+      <h1>Cum îți ștergi datele</h1>
+      <p class="lead">Nu avem conturi și nici server: toate datele sunt pe telefonul tău, iar ce ștergi acolo dispare definitiv.</p>
+      <p class="meta">Aplicația Android Măsurare arbori<span class="dot">·</span>Ultima actualizare: 26 octombrie 2026</p>
+    </section>
 
-  <p>
-    Toate datele din aplicație sunt stocate <strong>exclusiv pe dispozitivul tău</strong>.
-    Nu există cont de utilizator și nu există date pe un server extern — tot ce ștergi de pe
-    dispozitiv este eliminat definitiv.
-  </p>
+    <div class="wrap narrow doc">
+      <section class="section">
+        <h2><span class="num">1</span>O singură înregistrare</h2>
+        <ol class="steps">
+          <li><strong>Deschide Istoricul</strong>Din ecranul principal, secțiunea Date și rapoarte.</li>
+          <li><strong>Glisează rândul spre stânga</strong>Înregistrarea dispare; câteva secunde o poți readuce cu „Anulează”.</li>
+        </ol>
+      </section>
 
-  <h3>Opțiunea 1 — Ștergere totală din aplicație</h3>
+      <section class="section">
+        <h2><span class="num">2</span>Toate datele</h2>
+        <ol class="steps">
+          <li><strong>Ecranul principal → derulează până jos</strong>Apasă „🗑️ Resetare Toate Datele”.</li>
+          <li><strong>Confirmă cu „Șterge tot”</strong>Se șterg toate măsurătorile, partizile, traseele GPS și fotografiile cioatelor.</li>
+        </ol>
+        <p class="note warn">Ștergerea nu se poate anula. Dacă vrei o copie, fă întâi un Backup sau un Export.</p>
+      </section>
 
-  <div class="step">
-    <div class="step-num">1</div>
-    <div class="step-text">
-      <strong>Deschide aplicația TreeMeasureAR</strong>
-      <p>Asigură-te că ești pe ecranul principal.</p>
-    </div>
-  </div>
-  <div class="step">
-    <div class="step-num">2</div>
-    <div class="step-text">
-      <strong>Apasă butonul 🗑 din colțul dreapta-sus</strong>
-      <p>Se află în bara de titlu a ecranului principal, lângă butonul ℹ.</p>
-    </div>
-  </div>
-  <div class="step">
-    <div class="step-num">3</div>
-    <div class="step-text">
-      <strong>Confirmă ștergerea</strong>
-      <p>Aplicația îți va cere confirmare înainte de a șterge toate înregistrările.</p>
-    </div>
-  </div>
+      <section class="section">
+        <h2><span class="num">3</span>Dezinstalarea aplicației</h2>
+        <p>Dezinstalarea șterge baza de date, setările și fotografiile cioatelor.</p>
+      </section>
 
-  <div class="warning">
-    ⚠️ Această acțiune șterge <strong>toate</strong> înregistrările din baza de date.
-    Acțiunea este ireversibilă. Dacă vrei să păstrezi o copie, folosește mai întâi
-    <strong>Export</strong> sau <strong>Backup</strong> din ecranul principal.
-  </div>
+      <section class="section">
+        <h2><span class="num">4</span>Ce rămâne și controlezi tu</h2>
+        <ul>
+          <li>Capturile de ecran AR din galerie (<span class="mono">Pictures/MasurareArbori</span>).</li>
+          <li>Backup-urile din <span class="mono">Descărcări/TreeMeasureAR</span>.</li>
+          <li>Fișierele exportate pe care le-ai trimis altundeva (e-mail, cloud).</li>
+        </ul>
+        <p>Le ștergi din aplicațiile Galerie sau Fișiere ale telefonului.</p>
+      </section>
 
-  <p><em>Ce se șterge:</em> toate măsurătorile (diametre, înălțimi, volume, cioate, piețe de probă, coroane, circumferințe) și traseele GPS.</p>
-  <p><em>Ce NU se șterge automat:</em> fotografiile cioatelor (salvate în memoria internă) și setările aplicației. Acestea se pot șterge prin dezinstalare.</p>
-
-  <h3>Opțiunea 2 — Ștergere înregistrări individuale</h3>
-
-  <div class="step">
-    <div class="step-num">1</div>
-    <div class="step-text">
-      <strong>Deschide Istoricul</strong>
-      <p>Apasă butonul <strong>Istoric</strong> din bara de jos a ecranului principal.</p>
-    </div>
-  </div>
-  <div class="step">
-    <div class="step-num">2</div>
-    <div class="step-text">
-      <strong>Apasă ținut pe înregistrarea dorită</strong>
-      <p>Apare meniul cu opțiuni: Editează / Șterge.</p>
-    </div>
-  </div>
-  <div class="step">
-    <div class="step-num">3</div>
-    <div class="step-text">
-      <strong>Selectează Șterge și confirmă</strong>
+      <section class="section">
+        <h2><span class="num">5</span>Cerere prin e-mail</h2>
+        <p>Pentru ajutor, scrie la <a href="mailto:nicolaflorin00@icloud.com?subject=Stergere%20date%20Masurare%20arbori">nicolaflorin00@icloud.com</a>. Fiindcă nu deținem nicio copie a datelor tale, răspunsul va cuprinde pașii de mai sus.</p>
+      </section>
     </div>
   </div>
 
-  <h3>Opțiunea 3 — Dezinstalarea aplicației</h3>
-  <p>
-    Dezinstalarea completă a aplicației elimină automat toate datele: baza de date, setările și fotografiile.
-    Aceasta este metoda care garantează ștergerea 100% a oricăror date locale.
-  </p>
+  <!-- ═══════════════ ENGLISH ═══════════════ -->
+  <div data-lang="en">
+    <section class="page-head wrap narrow">
+      <span class="eyebrow">🗑️ Data deletion</span>
+      <h1>How to delete your data</h1>
+      <p class="lead">There are no accounts and no server: all data is on your phone, and whatever you delete there is gone for good.</p>
+      <p class="meta">Tree Measure for Android<span class="dot">·</span>Last updated: October 26, 2026</p>
+    </section>
 
-  <h3>Solicitare ștergere prin email</h3>
-  <p>
-    Dacă ai nevoie de asistență suplimentară, poți trimite o solicitare la:<br>
-    📧 <a href="mailto:nicolaflorin00@icloud.com?subject=Solicitare%20stergere%20date%20TreeMeasureAR">nicolaflorin00@icloud.com</a>
-  </p>
-  <p>
-    Întrucât datele sunt stocate exclusiv local pe dispozitivul tău și nu avem acces la ele,
-    răspunsul va include instrucțiunile de mai sus. Nu deținem nicio copie a datelor tale pe vreun server.
-  </p>
-</div>
+    <div class="wrap narrow doc">
+      <section class="section">
+        <h2><span class="num">1</span>A single record</h2>
+        <ol class="steps">
+          <li><strong>Open History</strong>From the main screen, Data &amp; reports section.</li>
+          <li><strong>Swipe the row to the left</strong>The record is removed; for a few seconds you can bring it back with “Undo”.</li>
+        </ol>
+      </section>
 
-<hr class="divider">
+      <section class="section">
+        <h2><span class="num">2</span>All data</h2>
+        <ol class="steps">
+          <li><strong>Main screen → scroll to the bottom</strong>Tap “🗑️ Reset All Data”.</li>
+          <li><strong>Confirm with “Delete All”</strong>All measurements, harvest lots, GPS routes and stump photos are deleted.</li>
+        </ol>
+        <p class="note warn">Deletion cannot be undone. To keep a copy, make a Backup or an Export first.</p>
+      </section>
 
-<!-- ══ ENGLISH ══ -->
-<div class="card">
-  <p class="updated">🇬🇧 English · August 2026</p>
+      <section class="section">
+        <h2><span class="num">3</span>Uninstalling the app</h2>
+        <p>Uninstalling deletes the database, the settings and the stump photos.</p>
+      </section>
 
-  <h2>How to delete your data from TreeMeasureAR</h2>
+      <section class="section">
+        <h2><span class="num">4</span>What remains under your control</h2>
+        <ul>
+          <li>AR screen captures in your gallery (<span class="mono">Pictures/MasurareArbori</span>).</li>
+          <li>Backups in <span class="mono">Downloads/TreeMeasureAR</span>.</li>
+          <li>Exported files you sent elsewhere (e-mail, cloud).</li>
+        </ul>
+        <p>Delete them with the phone's Gallery or Files app.</p>
+      </section>
 
-  <p>
-    All app data is stored <strong>exclusively on your device</strong>.
-    There is no user account and no data on external servers — everything you delete from
-    your device is permanently removed.
-  </p>
-
-  <h3>Option 1 — Delete all data from within the app</h3>
-
-  <div class="step">
-    <div class="step-num">1</div>
-    <div class="step-text">
-      <strong>Open TreeMeasureAR</strong>
-      <p>Make sure you are on the main screen.</p>
-    </div>
-  </div>
-  <div class="step">
-    <div class="step-num">2</div>
-    <div class="step-text">
-      <strong>Tap the 🗑 button in the top-right corner</strong>
-      <p>Located in the main screen title bar, next to the ℹ button.</p>
-    </div>
-  </div>
-  <div class="step">
-    <div class="step-num">3</div>
-    <div class="step-text">
-      <strong>Confirm deletion</strong>
-      <p>The app will ask for confirmation before deleting all records.</p>
+      <section class="section">
+        <h2><span class="num">5</span>Request by e-mail</h2>
+        <p>For help, write to <a href="mailto:nicolaflorin00@icloud.com?subject=Data%20deletion%20Tree%20Measure">nicolaflorin00@icloud.com</a>. Since we hold no copy of your data, the reply will contain the steps above.</p>
+      </section>
     </div>
   </div>
 
-  <div class="warning">
-    ⚠️ This action deletes <strong>all</strong> records from the database.
-    This action is irreversible. If you want to keep a copy, use
-    <strong>Export</strong> or <strong>Backup</strong> first.
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Florin Nicola · <span data-lang="ro">Măsurare arbori</span><span data-lang="en">Tree Measure</span></span>
+    <span><a href="./"><span data-lang="ro">Confidențialitate</span><span data-lang="en">Privacy</span></a> · <a href="despre.html"><span data-lang="ro">Despre aplicație</span><span data-lang="en">About the app</span></a> · <a href="mailto:nicolaflorin00@icloud.com">nicolaflorin00@icloud.com</a></span>
   </div>
-
-  <p><em>What is deleted:</em> all measurements (diameters, heights, volumes, stumps, sample plots, crowns, circumferences) and GPS tracks.</p>
-  <p><em>What is NOT automatically deleted:</em> stump photos (saved in internal storage) and app settings. These are removed by uninstalling the app.</p>
-
-  <h3>Option 2 — Delete individual records</h3>
-
-  <div class="step">
-    <div class="step-num">1</div>
-    <div class="step-text">
-      <strong>Open History</strong>
-      <p>Tap the <strong>History</strong> button in the bottom bar of the main screen.</p>
-    </div>
-  </div>
-  <div class="step">
-    <div class="step-num">2</div>
-    <div class="step-text">
-      <strong>Long-press the record you want to delete</strong>
-      <p>A menu appears: Edit / Delete.</p>
-    </div>
-  </div>
-  <div class="step">
-    <div class="step-num">3</div>
-    <div class="step-text">
-      <strong>Select Delete and confirm</strong>
-    </div>
-  </div>
-
-  <h3>Option 3 — Uninstall the app</h3>
-  <p>
-    Completely uninstalling the app automatically removes all data: the database, settings, and photos.
-    This is the method that guarantees 100% deletion of all local data.
-  </p>
-
-  <h3>Deletion request by email</h3>
-  <p>
-    If you need additional assistance, send a request to:<br>
-    📧 <a href="mailto:nicolaflorin00@icloud.com?subject=Data%20Deletion%20Request%20TreeMeasureAR">nicolaflorin00@icloud.com</a>
-  </p>
-  <p>
-    Since data is stored exclusively on your device and we have no access to it,
-    the response will include the instructions above. We do not hold any copy of your data on any server.
-  </p>
-</div>
-
-<footer>
-  &copy; 2026 TreeMeasureAR · Florin Nicola ·
-  <a href="mailto:nicolaflorin00@icloud.com">nicolaflorin00@icloud.com</a>
 </footer>
 
 </body>

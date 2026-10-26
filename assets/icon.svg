@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72">
+  <!-- Iconița aplicației (mipmap-anydpi-v26/ic_launcher + drawable/ic_reticle_foreground): calipere chihlimbar și crucea verde. -->
+  <rect x="18" y="18" width="72" height="72" rx="16" fill="#1B5E20"/>
+  <g fill="none" stroke-width="6" stroke-linecap="round">
+    <path d="M36 34V74M72 34V74" stroke="#FFD600"/>
+    <path d="M34 54H74M54 34V74" stroke="#4CAF50"/>
+  </g>
+</svg>
