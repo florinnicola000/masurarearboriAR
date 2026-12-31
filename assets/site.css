@@ -2,39 +2,84 @@
   Măsurare arbori (Tree Measure, Android) — stiluri comune pentru index (politica de confidențialitate),
   despre.html și stergere-date.html.
 
-  Temă închisă, ca aplicația (care e întunecată în ambele moduri), cu paleta ei: verde de pădure,
-  frunză, chihlimbar. Fără fonturi sau scripturi externe: pagina de confidențialitate nu face nicio
+  Cele două teme ale aplicației (soare: fond alb; întunecată: grafit), cu paleta ei: verde de frunză și
+  chihlimbar pentru acțiune. Fără fonturi sau scripturi externe: pagina de confidențialitate nu face nicio
   cerere către terți.
 */
 
 :root {
   color-scheme: dark;
 
-  --bg-0: #081409;
-  --bg-1: #0D1F0E;
-  --surface: #13281A;
-  --surface-2: #1A3420;
-  --surface-3: #243F28;
-  --line: #2E5432;
-  --line-soft: rgba(165, 214, 167, .14);
+  --bg-0: #0E1210;
+  --surface: #181D1A;
+  --surface-2: #1E2421;
+  --inset: #121714;
+  --line: #4A544D;
+  --line-soft: #313833;
+  --tint: rgba(127, 208, 138, .13);
 
-  --text: #EEF5EA;
-  --text-2: #C8E6C9;
-  --text-3: #93AC90;
+  --text: #F4F6F2;
+  --text-2: #C9D1CA;
+  --text-3: #9BA69D;
 
-  --leaf: #A5D6A7;
-  --brand: #4CAF50;
-  --amber: #FFD600;
+  --leaf: #7FD08A;
+  --on-leaf: #07140A;
   --warn: #FFB74D;
-  --danger: #EF5350;
-  --cyan: #00E5FF;
+  --shadow: none;
+  --head: rgba(14, 18, 16, .92);
 
-  --radius: 16px;
+  --amber: #FFC42E;   /* butonul mare din aplicație; textul de pe el e mereu închis */
+
+  --radius: 12px;
   --radius-sm: 10px;
   --shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 12px 32px rgba(0, 0, 0, .35);
 
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* Tema de soare: după telefon, sau aleasă cu tasta ☀ (site.js pune data-theme). */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg-0: #FFFFFF;
+    --surface: #F3F5F2;
+    --surface-2: #F3F5F2;
+    --inset: #FFFFFF;
+    --line: #8B968E;
+    --line-soft: #CDD5CE;
+    --tint: rgba(27, 107, 44, .09);
+
+    --text: #0B0F0C;
+    --text-2: #2F3932;
+    --text-3: #4C574F;
+
+    --leaf: #1B6B2C;
+    --on-leaf: #FFFFFF;
+    --warn: #9A4B00;
+    --shadow: none;
+    --head: rgba(255, 255, 255, .94);
+  }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-0: #FFFFFF;
+  --surface: #F3F5F2;
+  --surface-2: #F3F5F2;
+  --inset: #FFFFFF;
+  --line: #8B968E;
+  --line-soft: #CDD5CE;
+  --tint: rgba(27, 107, 44, .09);
+
+  --text: #0B0F0C;
+  --text-2: #2F3932;
+  --text-3: #4C574F;
+
+  --leaf: #1B6B2C;
+  --on-leaf: #FFFFFF;
+  --warn: #9A4B00;
+  --shadow: none;
+  --head: rgba(255, 255, 255, .94);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -47,11 +92,7 @@ body {
   font-size: 16px;
   line-height: 1.65;
   color: var(--text);
-  background:
-    radial-gradient(1200px 600px at 85% -10%, rgba(76, 175, 80, .12), transparent 60%),
-    radial-gradient(900px 500px at -10% 10%, rgba(255, 214, 0, .05), transparent 60%),
-    linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
-  background-attachment: fixed;
+  background: var(--bg-0);
   min-height: 100vh;
 }
 
@@ -63,7 +104,7 @@ a { color: var(--leaf); text-underline-offset: 3px; }
 a:hover { color: var(--text); }
 strong { color: var(--text); font-weight: 650; }
 code, .mono { font-family: var(--mono); font-size: .92em; }
-code { background: rgba(165, 214, 167, .1); border: 1px solid var(--line-soft); border-radius: 6px; padding: 1px 6px; }
+code { background: var(--tint); border: 1px solid var(--line-soft); border-radius: 6px; padding: 1px 6px; }
 
 :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
 
@@ -80,7 +121,7 @@ code { background: rgba(165, 214, 167, .1); border: 1px solid var(--line-soft); 
 /* ── Antet ── */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(8, 20, 9, .82);
+  background: var(--head);
   backdrop-filter: saturate(140%) blur(12px);
   -webkit-backdrop-filter: saturate(140%) blur(12px);
   border-bottom: 1px solid var(--line-soft);
@@ -96,21 +137,25 @@ code { background: rgba(165, 214, 167, .1); border: 1px solid var(--line-soft); 
   color: var(--text-2); text-decoration: none; font-size: 14.5px; font-weight: 550;
   padding: 7px 12px; border-radius: 999px; white-space: nowrap;
 }
-.nav a:hover { background: rgba(165, 214, 167, .08); color: var(--text); }
-.nav a[aria-current="page"] { background: rgba(165, 214, 167, .14); color: var(--text); }
+.nav a:hover { background: var(--tint); color: var(--text); }
+.nav a[aria-current="page"] { background: var(--tint); color: var(--text); }
 
 .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
 .lang button {
   font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .04em;
   border: 0; background: transparent; color: var(--text-3); padding: 5px 11px; border-radius: 999px; cursor: pointer;
 }
-.lang button[aria-pressed="true"] { background: var(--brand); color: #04110A; }
+.lang button[aria-pressed="true"] { background: var(--amber); color: #1A1500; }
 
-@media (max-width: 760px) {
+@media (max-width: 880px) {
   /* Pe telefon meniul trece sub logo, pe unul sau două rânduri — nimic ascuns în afara ecranului. */
   .nav { order: 3; width: 100%; margin-left: -6px; flex-wrap: wrap; }
   .nav a { font-size: 14px; padding: 6px 10px; }
-  .lang { margin-left: auto; }
+  .theme { margin-left: auto; }
+  .site-header { position: static; }
+  .site-header .wrap { gap: 8px; }
+  .brand small { display: none; }
+  .lang button { padding: 5px 9px; }
 }
 
 /* ── Titlul paginii ── */
@@ -118,13 +163,14 @@ code { background: rgba(165, 214, 167, .1); border: 1px solid var(--line-soft); 
 .eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
   font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--leaf);
-  background: rgba(165, 214, 167, .08); border: 1px solid var(--line-soft); border-radius: 999px; padding: 5px 12px;
+  background: var(--tint); border: 1px solid var(--line-soft); border-radius: 999px; padding: 5px 12px;
 }
 h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.08; letter-spacing: -.025em; margin: 16px 0 12px; }
 h2 { font-size: clamp(21px, 2.6vw, 26px); line-height: 1.2; letter-spacing: -.015em; margin: 0 0 14px; }
 h3 { font-size: 17.5px; line-height: 1.3; margin: 0 0 6px; }
 .lead { font-size: clamp(16.5px, 2vw, 19px); color: var(--text-2); max-width: 700px; margin: 0; }
 .meta { color: var(--text-3); font-size: 14px; margin-top: 14px; }
+.meta .mono { overflow-wrap: anywhere; }
 .meta .dot { opacity: .5; margin: 0 6px; }
 
 /* ── Carduri de rezumat ── */
@@ -137,7 +183,7 @@ h3 { font-size: 17.5px; line-height: 1.3; margin: 0 0 6px; }
   .tile .value { font-size: 14px; }
 }
 .tile {
-  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  background: var(--surface);
   border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 18px 18px 16px;
   box-shadow: var(--shadow);
 }
@@ -148,7 +194,7 @@ h3 { font-size: 17.5px; line-height: 1.3; margin: 0 0 6px; }
 /* ── Secțiuni de text ── */
 .doc { padding-bottom: 24px; }
 .section {
-  background: rgba(19, 40, 26, .72);
+  background: var(--surface);
   border: 1px solid var(--line-soft); border-radius: var(--radius);
   padding: 26px 28px; margin-bottom: 16px;
 }
@@ -156,26 +202,26 @@ h3 { font-size: 17.5px; line-height: 1.3; margin: 0 0 6px; }
 .section h2 { display: flex; align-items: center; gap: 10px; }
 .section h2 .num {
   flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px;
-  font-size: 14px; font-weight: 800; color: #04110A; background: var(--leaf);
+  font-size: 14px; font-weight: 800; color: var(--on-leaf); background: var(--leaf);
 }
 .section p { margin: 0 0 12px; color: var(--text-2); }
 .section p:last-child, .section ul:last-child { margin-bottom: 0; }
 .section ul { margin: 0 0 12px; padding-left: 20px; color: var(--text-2); }
 .section li { margin: 4px 0; }
-.section li::marker { color: var(--brand); }
+.section li::marker { color: var(--leaf); }
 
 .note {
   border-left: 3px solid var(--amber); background: rgba(255, 214, 0, .06);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 12px 16px; margin: 14px 0 0; color: var(--text-2);
 }
-.note.ok { border-left-color: var(--brand); background: rgba(76, 175, 80, .08); }
+.note.ok { border-left-color: var(--leaf); background: var(--tint); }
 .note.warn { border-left-color: var(--warn); background: rgba(255, 183, 77, .08); }
 
 /* ── Liste de tip „rând: titlu + explicație" (înlocuiesc tabelele, se citesc și pe telefon) ── */
 .rows { display: grid; gap: 10px; margin: 6px 0 4px; }
 .row {
   display: grid; grid-template-columns: 220px 1fr; gap: 16px; align-items: start;
-  background: rgba(8, 20, 9, .45); border: 1px solid var(--line-soft); border-radius: var(--radius-sm); padding: 14px 16px;
+  background: var(--inset); border: 1px solid var(--line-soft); border-radius: var(--radius-sm); padding: 14px 16px;
 }
 @media (max-width: 640px) { .row { grid-template-columns: 1fr; gap: 6px; } }
 .row .k { font-weight: 700; color: var(--text); display: flex; gap: 8px; align-items: baseline; }
@@ -185,19 +231,19 @@ h3 { font-size: 17.5px; line-height: 1.3; margin: 0 0 6px; }
   display: inline-block; font-size: 11.5px; font-weight: 750; letter-spacing: .05em; text-transform: uppercase;
   border-radius: 999px; padding: 2px 9px; margin-top: 6px; white-space: nowrap;
 }
-.badge.req { background: rgba(255, 214, 0, .14); color: var(--amber); }
-.badge.opt { background: rgba(165, 214, 167, .14); color: var(--leaf); }
-.badge.none { background: rgba(147, 172, 144, .16); color: var(--text-3); }
+.badge.req { background: rgba(255, 196, 46, .22); color: var(--text); }
+.badge.opt { background: var(--tint); color: var(--leaf); }
+.badge.none { background: var(--tint); color: var(--text-3); }
 
 /* ── Pași numerotați (ștergerea datelor) ── */
 .steps { list-style: none; counter-reset: step; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; }
 .steps li {
   counter-increment: step; position: relative; padding: 14px 16px 14px 58px;
-  background: rgba(8, 20, 9, .45); border: 1px solid var(--line-soft); border-radius: var(--radius-sm); color: var(--text-2);
+  background: var(--inset); border: 1px solid var(--line-soft); border-radius: var(--radius-sm); color: var(--text-2);
 }
 .steps li::before {
   content: counter(step); position: absolute; left: 16px; top: 13px; width: 28px; height: 28px; border-radius: 50%;
-  display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #04110A; background: var(--leaf);
+  display: grid; place-items: center; font-weight: 800; font-size: 14px; color: var(--on-leaf); background: var(--leaf);
 }
 .steps li strong { display: block; margin-bottom: 2px; }
 
@@ -205,39 +251,66 @@ h3 { font-size: 17.5px; line-height: 1.3; margin: 0 0 6px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 26px; }
 .btn {
   display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 15px;
-  padding: 11px 18px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); background: rgba(165, 214, 167, .06);
+  padding: 11px 18px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); background: var(--tint);
 }
-.btn:hover { background: rgba(165, 214, 167, .12); color: var(--text); }
+.btn:hover { background: var(--tint); color: var(--text); }
 .play-badge img { display: block; height: 58px; width: auto; }
 
-/* ── Despre: erou + module ── */
-.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding-top: 64px; padding-bottom: 40px; }
+/* ── Despre: erou, ecrane, module ── */
+.theme {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text);
+}
+.theme path { fill: currentColor; }
+.theme .moon { display: none; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .theme .sun { display: none; }
+  :root:not([data-theme="dark"]) .theme .moon { display: block; }
+}
+:root[data-theme="light"] .theme .sun { display: none; }
+:root[data-theme="light"] .theme .moon { display: block; }
+
+/* Pădurea rămâne închisă în ambele teme: textul de peste ea e mereu alb. */
+.hero-band {
+  color: #F4F6F2; overflow: hidden;
+  background: linear-gradient(90deg, rgba(9, 13, 11, .9), rgba(9, 13, 11, .62) 60%, rgba(9, 13, 11, .4)), url(padure.webp) center 40% / cover #141A17;
+}
+.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; padding-top: 56px; padding-bottom: 56px; }
+.hero h1 { font-size: clamp(38px, 6vw, 64px); margin-top: 0; }
+.hero .lead { color: #E6EBE4; }
+.hero-note { margin: 18px 0 0; color: #D3DAD2; font-size: 15px; }
+.hero-phones { display: flex; gap: 20px; justify-content: center; }
+.hero-phones .phone { width: min(230px, 48%); }
+.hero-phones .phone:last-child { margin-top: 44px; margin-bottom: -44px; }
 @media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 44px; }
-  .hero-card { display: none; }   /* pe telefon modulele de mai jos au deja desenele */
-}
-.hero-card {
-  position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 16 / 10;
-  background: radial-gradient(120% 90% at 50% 0%, #1E3A22 0%, #0C1A0D 70%);
-  border: 1px solid var(--line-soft); box-shadow: var(--shadow);
-}
-.hero-card svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-icon { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 10px 30px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .08); }
-
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding: 0; list-style: none; }
-.chips li {
-  font-size: 13.5px; font-weight: 600; color: var(--text-2);
-  border: 1px solid var(--line-soft); background: rgba(165, 214, 167, .06); border-radius: 999px; padding: 6px 12px;
+  .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 40px; padding-bottom: 40px; }
+  .hero-phones .phone:last-child { margin: 0; }
 }
 
-.block-title { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 40px 0 18px; }
-.block-title p { margin: 0; color: var(--text-3); max-width: 560px; }
+.phone { border: 5px solid #050605; border-radius: 26px; overflow: hidden; background: #0E1210; box-shadow: 0 0 0 1px #4C5450; }
+.phone img { display: block; width: 100%; height: auto; }
+
+.shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 24px; }
+.shot { margin: 0; }
+.shot h3 { margin-top: 14px; }
+.shot p { margin: 0; color: var(--text-2); font-size: 15px; line-height: 1.5; }
+@media (max-width: 900px) {
+  /* Pe telefon ecranele se răsfoiesc într-o parte; marginea următorului se vede mereu. */
+  .shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; margin: 0 -16px; padding: 4px 16px 14px; }
+  .shot { flex: 0 0 min(240px, 66vw); scroll-snap-align: center; }
+}
+.fine { color: var(--text-3); font-size: 14px; margin: 20px 0 0; }
+.group { font-size: 19px; margin: 28px 0 12px; }
+
+.block-title { margin: 48px 0 20px; }
+.block-title h2 { margin-bottom: 6px; }
+.block-title p { margin: 0; color: var(--text-2); max-width: 640px; }
 
 .modules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 @media (max-width: 760px) { .modules { grid-template-columns: 1fr; } }
 .module {
   display: flex; flex-direction: column; overflow: hidden;
-  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  background: var(--surface);
   border: 1px solid var(--line-soft); border-radius: var(--radius); box-shadow: var(--shadow);
 }
 .module-fig { position: relative; aspect-ratio: 16 / 9; background: #0C1308; border-bottom: 1px solid var(--line-soft); }
@@ -250,7 +323,7 @@ h3 { font-size: 17.5px; line-height: 1.3; margin: 0 0 6px; }
 .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 @media (max-width: 900px) { .features { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .features { grid-template-columns: 1fr; } }
-.feature { background: rgba(19, 40, 26, .72); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 18px; }
+.feature { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 18px; }
 .feature .ico { font-size: 22px; }
 .feature h3 { margin-top: 8px; }
 .feature p { margin: 0; color: var(--text-2); font-size: 15px; }

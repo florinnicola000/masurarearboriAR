@@ -1,5 +1,5 @@
 /*
-  Măsurare arbori (Tree Measure, Android) — script comun: comutatorul RO / EN.
+  Măsurare arbori (Tree Measure, Android) — script comun: comutatoarele RO / EN și temă deschisă / închisă.
 
   Se încarcă în <head>, fără `defer`: limba trebuie hotărâtă înainte de prima randare, altfel pagina
   clipește în limba greșită. Prioritate: ?lang= din adresă → alegerea salvată → limba browserului
@@ -45,8 +45,22 @@
 
   root.lang = initialLang();
 
+  // Tema: cea aleasă cu tasta ☀; fără alegere, cea a telefonului (site.css).
+  var THEME = "ma-theme";
+  function theme(t) {
+    root.setAttribute("data-theme", t);
+    try { localStorage.setItem(THEME, t); } catch (e) { /* fereastră privată */ }
+  }
+  try { var t0 = localStorage.getItem(THEME); if (t0 === "light" || t0 === "dark") root.setAttribute("data-theme", t0); } catch (e) { /* fereastră privată */ }
+
   document.addEventListener("DOMContentLoaded", function () {
     sync();
+    document.querySelectorAll("[data-toggle-theme]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var now = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        theme(now === "light" ? "dark" : "light");
+      });
+    });
     document.querySelectorAll("[data-set-lang]").forEach(function (b) {
       b.addEventListener("click", function () {
         var l = b.getAttribute("data-set-lang");
